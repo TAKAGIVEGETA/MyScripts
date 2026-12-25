@@ -1,0 +1,18 @@
+#!name = 塔斯汀自动签到
+#!desc = 自动捕获塔斯汀微信小程序凭证并每日定时签到（支持跨月自动获取当月签到活动 ID）
+#!author = TAKAGIVEGETA
+#!homepage = https://github.com/TAKAGIVEGETA/MyScripts/tree/main/Tastien
+#!icon = https://raw.githubusercontent.com/TAKAGIVEGETA/MyScripts/main/Tastien/Tastien.jpg
+#!tag = 签到
+#!system = iOS
+#!date = 2026-12-25
+
+[Script]
+# 打开塔斯汀微信小程序（首页或签到页）自动捕获/更新 user-token
+http-request ^https:\/\/sss-web\.tastientech\.com\/api\/(minic\/shop\/intelligence\/member\/getMemberDetail\/signAndPoint|sign\/member\/signInfoV2)$ script-path = https://raw.githubusercontent.com/TAKAGIVEGETA/MyScripts/main/Tastien/tastien_checkin.js, requires-body = true, timeout = 10, tag = 塔斯汀获取凭证
+
+# 每日 12:00 自动签到
+cron "0 12 * * *" script-path = https://raw.githubusercontent.com/TAKAGIVEGETA/MyScripts/main/Tastien/tastien_checkin.js, timeout = 30, tag = 塔斯汀自动签到
+
+[MITM]
+hostname = sss-web.tastientech.com
